@@ -639,6 +639,10 @@ img {
   background: linear-gradient(180deg, rgba(255, 59, 92, 0.07) 0%, var(--surface-panel) 55%);
 }
 
+.download-card--wide {
+  grid-column: 1 / -1;
+}
+
 .download-head {
   display: flex;
   align-items: flex-start;
