@@ -3,538 +3,964 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lychee Client — Download for Windows</title>
-  <meta name="description" content="Download Lychee Client for Windows x64. Launch Minecraft 1.8.9 through 26.4 with automatic Java runtimes, isolated profiles, Skins &amp; Capes, and Modrinth support.">
+  <title>Lychee Client | Minecraft Java Launcher for Windows &amp; Android</title>
+  <meta name="description" content="Download Lychee Client v1.3.0 for Windows x64 and Android. Launch Minecraft 1.8.9 through 26.4 with automatic Java runtimes, isolated profiles, Skins and Capes sync, and Sodium performance defaults.">
+  <meta name="theme-color" content="#0A0B10">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Skip to content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Inline Phosphor-bold & OS icon sprite (zero external CDN requests) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
     <defs>
-      <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
+      <symbol id="ico-windows" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M3 5.548 10.923 4.4v7.152H3V5.548Zm8.87-1.29L21 2.9v8.652h-9.13V4.258ZM3 12.452h7.923v7.163L3 18.458v-6.006Zm8.87 0H21v8.648l-9.13-1.335v-7.313Z"/>
+      </symbol>
+      <symbol id="ico-android" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M16.61 15.15a.88.88 0 1 1 0-1.76.88.88 0 0 1 0 1.76Zm-9.22 0a.88.88 0 1 1 0-1.76.88.88 0 0 1 0 1.76Zm9.53-5.27 1.69-2.92a.35.35 0 0 0-.13-.48.36.36 0 0 0-.48.13l-1.71 2.96a10.45 10.45 0 0 0-8.58 0L6 6.61a.36.36 0 0 0-.48-.13.35.35 0 0 0-.13.48l1.69 2.92C4.27 11.4 2.38 14.23 2.04 17.5h19.92c-.34-3.27-2.23-6.1-5.04-7.62Z"/>
+      </symbol>
+      <symbol id="ico-download" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M224 144v64a16 16 0 0 1-16 16H48a16 16 0 0 1-16-16v-64a12 12 0 0 1 24 0v56h144v-56a12 12 0 0 1 24 0Zm-104.49 20.49a12 12 0 0 0 17 0l40-40a12 12 0 0 0-17-17L140 127V32a12 12 0 0 0-24 0v95l-19.51-19.52a12 12 0 0 0-17 17Z"/>
+      </symbol>
+      <symbol id="ico-package" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M225.57 69.18 133.9 17.85a12 12 0 0 0-11.8 0L30.43 69.18A12 12 0 0 0 24 79.66v96.68a12 12 0 0 0 6.43 10.48l91.67 51.33a12 12 0 0 0 11.8 0l91.67-51.33A12 12 0 0 0 232 176.34V79.66a12 12 0 0 0-6.43-10.48ZM128 42.1l68.42 38.31-24.22 13.56-68.42-38.32ZM128 118.76 59.58 80.44 83.8 66.88l68.42 38.31ZM48 100.38l68 38.08v71.5l-68-38.08Zm92 109.58v-71.5l68-38.08v71.5Z"/>
+      </symbol>
+      <symbol id="ico-shield-check" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M208 40H48a16 16 0 0 0-16 16v58.78c0 89.61 75.82 119.34 91 124.39a15.53 15.53 0 0 0 10 0c15.2-5.05 91-34.78 91-124.39V56a16 16 0 0 0-16-16Zm-7.61 74.78c0 73.76-58.2 96.71-72.39 101.66-14.19-4.95-72.39-27.9-72.39-101.66V64h144.78ZM164.49 91.51 116 140l-20.49-20.49a12 12 0 0 0-17 17l29 29a12 12 0 0 0 17 0l57-57a12 12 0 0 0-17-17Z"/>
+      </symbol>
+      <symbol id="ico-copy" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M216 28H88a12 12 0 0 0-12 12v36H40a12 12 0 0 0-12 12v128a12 12 0 0 0 12 12h128a12 12 0 0 0 12-12v-36h36a12 12 0 0 0 12-12V40a12 12 0 0 0-12-12Zm-60 176H52V100h104Zm48-48h-24V88a12 12 0 0 0-12-12h-68V52h104Z"/>
+      </symbol>
+      <symbol id="ico-check" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M232.49 80.49 104.49 208.49a12 12 0 0 1-17 0l-56-56a12 12 0 1 1 17-17L96 183 215.51 63.51a12 12 0 0 1 17 17Z"/>
+      </symbol>
+      <symbol id="ico-layers" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M230.15 117.75 133.9 62.4a12 12 0 0 0-11.8 0L25.85 117.75a12 12 0 0 0 0 20.8l96.25 55.35a12 12 0 0 0 11.8 0l96.25-55.35a12 12 0 0 0 0-20.8ZM128 169.83 56.11 128.5 128 87.17l71.89 41.33Zm89.76-4.27-89.76 51.61-89.76-51.61a12 12 0 1 0-12 20.78l95.76 55.06a12 12 0 0 0 12 0l95.76-55.06a12 12 0 1 0-12-20.78Z"/>
+      </symbol>
+      <symbol id="ico-tshirt" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M244.49 77.77 204 42.14A20 20 0 0 0 190.75 37H160a12 12 0 0 0-11.49 8.53 21.5 21.5 0 0 1-41 0A12 12 0 0 0 96 37H65.25A20 20 0 0 0 52 42.14L11.51 77.77a20 20 0 0 0-2 27.67l24 29a20 20 0 0 0 26.86 3.7L64 135.42V208a20 20 0 0 0 20 20h88a20 20 0 0 0 20-20v-72.58l3.64 2.72a20 20 0 0 0 26.86-3.7l24-29a20 20 0 0 0-2-27.67ZM168 204H88v-96a12 12 0 0 0-19.2-9.6L52.68 110.5l-19-23L65.25 61h21.5a45.54 45.54 0 0 0 82.5 0h21.5l31.57 26.5-19 23-16.12-12.1A12 12 0 0 0 168 108Z"/>
+      </symbol>
+      <symbol id="ico-folder" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M216 76H132.97l-27.6-27.6A20 20 0 0 0 91.23 42H40a20 20 0 0 0-20 20v136a20 20 0 0 0 20 20h176a20 20 0 0 0 20-20V96a20 20 0 0 0-20-20Zm-176-10h51.23l12 12H40Zm176 128H40V100h176Z"/>
+      </symbol>
+      <symbol id="ico-terminal" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M116.49 128a12 12 0 0 1-3.51 8.49l-64 64a12 12 0 0 1-17-17L87.51 128 32 72.49a12 12 0 0 1 17-17l64 64A12 12 0 0 1 116.49 128ZM216 180h-96a12 12 0 0 0 0 24h96a12 12 0 0 0 0-24Z"/>
+      </symbol>
+      <symbol id="ico-refresh" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M240 56v48a12 12 0 0 1-12 12H180a12 12 0 0 1 0-24h19.16l-15.63-14.4A84 84 0 1 0 187.3 187a12 12 0 0 1 17.4 16.52A108 108 0 1 1 200.4 60.4L216 74.76V56a12 12 0 0 1 24 0Z"/>
+      </symbol>
+      <symbol id="ico-menu" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M228 128a12 12 0 0 1-12 12H40a12 12 0 0 1 0-24h176a12 12 0 0 1 12 12ZM40 76h176a12 12 0 0 0 0-24H40a12 12 0 0 0 0 24Zm176 104H40a12 12 0 0 0 0 24h176a12 12 0 0 0 0-24Z"/>
+      </symbol>
+      <symbol id="ico-close" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M208.49 191.51a12 12 0 0 1-17 17L128 145l-63.51 63.49a12 12 0 0 1-17-17L111 128 47.51 64.49a12 12 0 0 1 17-17L128 111l63.51-63.49a12 12 0 0 1 17 17L145 128Z"/>
+      </symbol>
+      <symbol id="ico-arrow-up-right" viewBox="0 0 256 256" fill="currentColor">
+        <path d="M204 64v104a12 12 0 0 1-24 0V93L72.49 200.49a12 12 0 0 1-17-17L163 76H88a12 12 0 0 1 0-24h104a12 12 0 0 1 12 12Z"/>
+      </symbol>
     </defs>
   </svg>
 
+  <!-- Sticky Single-Row Header (Glass Accent #1 of 2) -->
   <header class="site-header">
-    <nav class="nav-dock liquid-glass liquid-glass--dock" aria-label="Primary">
+    <div class="container header-inner">
       <a href="#top" class="brand-link">
-        <img src="assets/logo.png" alt="" class="brand-mark" width="30" height="30">
+        <span class="brand-badge">
+          <img src="assets/logo.png" alt="" width="24" height="23">
+        </span>
         <span class="brand-name">Lychee Client</span>
       </a>
 
-      <div class="nav-links" id="navLinks">
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="#launcher-showcase">Launcher</a>
         <a href="#download">Download</a>
         <a href="#versions">Versions</a>
-        <a href="#features">Features</a>
+        <a href="#architecture">Engine</a>
         <a href="#lycheemc">LycheeMC</a>
-      </div>
+      </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="server-status-pill" id="navCopyIpBtn" title="Copy play.lycheemc.fun">
-          <span class="status-dot" aria-hidden="true"></span>
+      <div class="header-actions">
+        <button type="button" class="server-pill" id="navCopyIpBtn" aria-label="Copy LycheeMC server IP play.lycheemc.fun">
+          <span class="status-dot" id="navStatusDot" aria-hidden="true"></span>
           <span id="navServerStatus">play.lycheemc.fun</span>
         </button>
-        <a href="downloads/Lychee%20Client%20Setup.exe" download="Lychee Client Setup.exe" class="nav-download-btn" data-download-type="setup">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+        <a href="downloads/Lychee%20Client%20Setup.exe" download="Lychee Client Setup.exe" class="btn btn-primary header-dl-btn" data-download-type="setup" aria-label="Download Windows installer">
+          <svg width="16" height="16" aria-hidden="true"><use href="#ico-download"/></svg>
           <span>Download</span>
         </a>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <svg width="20" height="20" aria-hidden="true"><use href="#ico-menu"/></svg>
         </button>
       </div>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation" hidden>
+      <a href="#launcher-showcase">Launcher Preview</a>
+      <a href="#download">Download Builds</a>
+      <a href="#versions">Pre-configured Versions</a>
+      <a href="#architecture">Engine &amp; Release v1.3.0</a>
+      <a href="#lycheemc">LycheeMC Network</a>
+      <button type="button" class="mobile-drawer-action" id="mobileCopyIpBtn">
+        <span>Copy Server IP: play.lycheemc.fun</span>
+        <svg width="16" height="16" aria-hidden="true"><use href="#ico-copy"/></svg>
+      </button>
     </nav>
   </header>
 
   <main id="main-content">
+    <!-- Section 1: Asymmetrical Split Hero (Inspired by galaclient.com) -->
     <section class="hero-section" id="top">
-      <div class="hero-backdrop" aria-hidden="true">
-        <img src="assets/hero-bg.jpg" alt="">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-bg.jpg" alt="" width="1024" height="655" fetchpriority="high">
       </div>
 
-      <div class="container hero-grid">
-        <div>
-          <div class="release-pill">
-            <span class="release-dot" aria-hidden="true"></span>
-            <span>Release v1.3.0 &bull; Windows 10 / 11 (x64)</span>
-          </div>
+      <div class="container hero-split">
+        <div class="hero-left">
+          <h1 class="hero-title">
+            Minecraft Java,<br>
+            launched <span class="hero-title-accent">without friction.</span>
+          </h1>
+        </div>
 
-          <h1 class="hero-title">Play Java 1.8.9 through 26.4 from one launcher.</h1>
+        <div class="hero-right">
           <p class="hero-lead">
-            Lychee Client sets the right Java runtime per version, keeps every mod folder isolated in
-            <code class="mono">.lycheeclient</code>, syncs Skins &amp; Capes, and connects you cleanly to LycheeMC.
+            Release v1.3.0 for Windows x64 and Android. Automatic Mojang Java 8, 21, and 25 runtimes, isolated <code class="mono">.lycheeclient</code> profiles across 1.8.9 to 26.4, synced Skins and Capes, and pre-tuned Sodium optimization.
           </p>
 
-          <div class="hero-cta-row">
-            <a href="downloads/Lychee%20Client%20Setup.exe" download="Lychee Client Setup.exe" class="btn-primary-lg" id="heroDownloadSetup" data-download-type="setup">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Download Installer</span>
+          <div class="hero-actions">
+            <a href="downloads/Lychee%20Client%20Setup.exe" download="Lychee Client Setup.exe" class="btn btn-primary btn-hero-primary" id="heroDownloadSetup" data-download-type="setup">
+              <svg width="18" height="18" aria-hidden="true"><use href="#ico-windows"/></svg>
+              <span>Download for Windows</span>
               <span class="btn-meta mono">114.3 MB</span>
             </a>
 
-            <a href="downloads/Lychee%20Client.exe" download="Lychee Client.exe" class="btn-secondary-lg" id="heroDownloadPortable" data-download-type="portable">
-              <span>Portable Build</span>
-              <span class="btn-meta mono">106.4 MB</span>
+            <a href="#download" class="btn btn-bevel btn-hero-secondary">
+              <span>All builds &amp; APK</span>
             </a>
           </div>
 
-          <div class="hero-meta-strip">
-            <span><strong>9</strong> versions ready</span>
-            <span><strong>Auto</strong> Java 8 / 21 / 25</span>
-            <button type="button" class="text-action-btn" id="toggleVerifyBtn" aria-expanded="false" aria-controls="heroVerifyDrawer">
-              Inspect SHA-256 checksums
+          <div class="hero-sublinks">
+            <a href="downloads/Lychee%20Client.exe" download="Lychee Client.exe" data-download-type="portable">
+              Portable .exe <span class="mono">(106.4 MB)</span>
+            </a>
+            <span class="sublink-sep" aria-hidden="true">&bull;</span>
+            <a href="#download" data-select-platform="android">Android APK</a>
+            <span class="sublink-sep" aria-hidden="true">&bull;</span>
+            <button type="button" class="inline-text-btn" id="openReqsHeroBtn">
+              Verify SHA-256 &amp; requirements
             </button>
-          </div>
-
-          <div class="verify-drawer" id="heroVerifyDrawer" hidden>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <strong style="font-size:0.8125rem;">Verify installer integrity with PowerShell</strong>
-              <button type="button" class="copy-mini-btn" id="copyVerifyCmdBtn">Copy command</button>
-            </div>
-            <pre>Get-FileHash ".\Lychee Client Setup.exe" -Algorithm SHA256</pre>
           </div>
         </div>
+      </div>
 
-        <aside class="launcher-stage liquid-glass" aria-label="Interactive profile preview">
-          <div class="stage-chrome">
-            <span class="stage-brand">
-              <img src="assets/logo.png" alt="" width="20" height="20">
-              <span>Lychee Client Desktop</span>
-            </span>
-            <span class="stage-runtime-tag mono" id="stageRuntimeTag">Java 21 • Fabric 0.20.1</span>
-          </div>
-
-          <div class="stage-viewport">
-            <img src="assets/versions/mayhem-1-21-11.webp" alt="Minecraft profile artwork" id="stageArtwork">
-            <div class="stage-overlay">
-              <div>
-                <div class="stage-profile-title" id="stageProfileName">Fandom (1.21.11)</div>
-                <div class="stage-profile-sub" id="stageProfileSub">Mounts of Mayhem • Isolated profile directory</div>
+      <!-- Section 2: Full-Width Interactive Launcher Window Showcase (21st.dev + Gala-inspired Stage) -->
+      <div class="container launcher-showcase-wrap" id="launcher-showcase">
+        <div class="launcher-window spotlight-surface" data-spotlight>
+          <div class="window-titlebar">
+            <div class="window-brand-group">
+              <div class="window-traffic-lights" aria-hidden="true">
+                <span class="traffic-dot traffic-dot--red"></span>
+                <span class="traffic-dot traffic-dot--yellow"></span>
+                <span class="traffic-dot traffic-dot--green"></span>
               </div>
-              <span class="stage-launch-badge">Verified Ready</span>
+              <div class="window-brand">
+                <img src="assets/logo.png" alt="" width="18" height="17">
+                <span>Lychee Client</span>
+              </div>
+            </div>
+
+            <div class="window-tablist" role="tablist" aria-label="Launcher capabilities preview">
+              <button type="button" class="window-tab active" role="tab" aria-selected="true" aria-controls="panel-profiles" id="tab-profiles" data-stage-panel="profiles">
+                <svg width="15" height="15" aria-hidden="true"><use href="#ico-layers"/></svg>
+                <span>Profiles &amp; Runtimes</span>
+              </button>
+              <button type="button" class="window-tab" role="tab" aria-selected="false" aria-controls="panel-mods" id="tab-mods" data-stage-panel="mods">
+                <svg width="15" height="15" aria-hidden="true"><use href="#ico-package"/></svg>
+                <span>Performance Stack</span>
+              </button>
+              <button type="button" class="window-tab" role="tab" aria-selected="false" aria-controls="panel-skins" id="tab-skins" data-stage-panel="skins">
+                <svg width="15" height="15" aria-hidden="true"><use href="#ico-tshirt"/></svg>
+                <span>Skins &amp; Capes</span>
+              </button>
+            </div>
+
+            <div class="window-build-tag mono">
+              <span class="status-dot status-dot--ok" aria-hidden="true"></span>
+              <span>v1.3.0 &bull; 2026.12.11.6</span>
             </div>
           </div>
 
-          <div class="stage-selector-strip" role="tablist" aria-label="Quick version preview">
-            <button type="button" class="stage-tab active" role="tab" aria-selected="true"
-                    data-name="Fandom (1.21.11)" data-sub="Mounts of Mayhem • Fabric 0.20.1"
-                    data-jvm="Java 21 • Fabric 0.20.1" data-img="assets/versions/mayhem-1-21-11.webp">
-              <span class="stage-tab-ver">1.21.11</span>
-              <span class="stage-tab-jvm mono">Java 21</span>
-            </button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false"
-                    data-name="26.4-Fabric (26.4)" data-sub="Tiny Takeover • Auto Mojang Runtime"
-                    data-jvm="Java 25 • Fabric 0.20.1" data-img="assets/versions/tiny-takeover.jpg">
-              <span class="stage-tab-ver">26.4</span>
-              <span class="stage-tab-jvm mono">Java 25</span>
-            </button>
-            <button type="button" class="stage-tab" role="tab" aria-selected="false"
-                    data-name="1.8.9-PvP (1.8.9)" data-sub="Classic PvP • Legacy Vanilla"
-                    data-jvm="Java 8 • Vanilla" data-img="assets/versions/ocean-monument-1-8-9.jpg">
-              <span class="stage-tab-ver">1.8.9</span>
-              <span class="stage-tab-jvm mono">Java 8</span>
-            </button>
+          <div class="window-body">
+            <!-- Panel 1: Interactive Profiles & Runtimes -->
+            <div class="stage-panel active" role="tabpanel" id="panel-profiles" aria-labelledby="tab-profiles">
+              <div class="stage-profile-layout">
+                <div class="stage-sidebar" role="tablist" aria-label="Quick profile preview">
+                  <div class="stage-sidebar-label">Featured Profiles</div>
+                  <button type="button" class="stage-profile-item active" role="tab" aria-selected="true"
+                          data-name="1.21.11 Fandom"
+                          data-sub="Mounts of Mayhem | Default profile with Skins &amp; Capes bridge"
+                          data-jvm="Java 21"
+                          data-loader="Fabric 0.20.1"
+                          data-folder="profiles/Fandom"
+                          data-img="assets/versions/mayhem-1-21-11.webp"
+                          data-alt="Minecraft 1.21.11 Mounts of Mayhem profile artwork">
+                    <div>
+                      <strong>1.21.11 Fandom</strong>
+                      <span>Default profile</span>
+                    </div>
+                    <span class="mono tag-pill">Java 21</span>
+                  </button>
+
+                  <button type="button" class="stage-profile-item" role="tab" aria-selected="false"
+                          data-name="26.4 Fabric"
+                          data-sub="Tiny Takeover | Runs on Mojang java-runtime-epsilon"
+                          data-jvm="Java 25"
+                          data-loader="Fabric 0.20.1"
+                          data-folder="profiles/26.4-Fabric"
+                          data-img="assets/versions/tiny-takeover.jpg"
+                          data-alt="Minecraft 26.4 Tiny Takeover profile artwork">
+                    <div>
+                      <strong>26.4 Tiny Takeover</strong>
+                      <span>Latest drop</span>
+                    </div>
+                    <span class="mono tag-pill">Java 25</span>
+                  </button>
+
+                  <button type="button" class="stage-profile-item" role="tab" aria-selected="false"
+                          data-name="1.8.9 PvP"
+                          data-sub="Classic PvP | Dedicated legacy Java 8 JVM flags"
+                          data-jvm="Java 8"
+                          data-loader="Vanilla"
+                          data-folder="profiles/1.8.9-PvP"
+                          data-img="assets/versions/ocean-monument-1-8-9.jpg"
+                          data-alt="Minecraft 1.8.9 Ocean Monument PvP artwork">
+                    <div>
+                      <strong>1.8.9 PvP</strong>
+                      <span>Legacy classic</span>
+                    </div>
+                    <span class="mono tag-pill">Java 8</span>
+                  </button>
+
+                  <a href="#versions" class="stage-sidebar-link">
+                    <span>Browse all 9 profiles</span>
+                    <svg width="14" height="14" aria-hidden="true"><use href="#ico-arrow-up-right"/></svg>
+                  </a>
+                </div>
+
+                <div class="stage-canvas">
+                  <div class="stage-art-frame">
+                    <img src="assets/versions/mayhem-1-21-11.webp" alt="Minecraft 1.21.11 Mounts of Mayhem profile artwork" width="1170" height="500" id="stageArtwork">
+                    <div class="stage-art-scrim"></div>
+                    <div class="stage-art-meta">
+                      <span class="mono stage-chip" id="stageRuntimeChip">Java 21 &bull; Fabric 0.20.1</span>
+                      <span class="stage-ready-pill">Verified Profile</span>
+                    </div>
+                  </div>
+
+                  <div class="stage-detail-bar">
+                    <div>
+                      <h2 class="stage-profile-title" id="stageProfileName">1.21.11 Fandom</h2>
+                      <p class="stage-profile-sub" id="stageProfileSub">Mounts of Mayhem | Default profile with Skins &amp; Capes bridge</p>
+                    </div>
+                    <div class="stage-path mono" id="stageProfileFolder">profiles/Fandom</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Performance & Mod Stack (from ota/manifest.json) -->
+            <div class="stage-panel" role="tabpanel" id="panel-mods" aria-labelledby="tab-mods" hidden>
+              <div class="stage-mods-layout">
+                <div class="stage-mods-list" role="tablist" aria-label="Pre-installed optimization modules">
+                  <button type="button" class="mod-row active" role="tab" aria-selected="true"
+                          data-mod-name="Sodium"
+                          data-mod-role="Chunk &amp; Vertex Renderer"
+                          data-mod-desc="Replaces Minecraft's OpenGL rendering pipeline with modern multi-draw batching and aggressive occlusion culling without altering vanilla visuals.">
+                    <strong>Sodium</strong>
+                    <span class="mono">Rendering</span>
+                  </button>
+                  <button type="button" class="mod-row" role="tab" aria-selected="false"
+                          data-mod-name="Lithium"
+                          data-mod-role="Game Physics &amp; Tick Engine"
+                          data-mod-desc="Optimizes mob AI pathfinding, block ticks, chunk loading, and collision checks for lower frame-time variance in singleplayer and multiplayer.">
+                    <strong>Lithium</strong>
+                    <span class="mono">Logic / Ticks</span>
+                  </button>
+                  <button type="button" class="mod-row" role="tab" aria-selected="false"
+                          data-mod-name="FerriteCore"
+                          data-mod-role="Memory Footprint Reduction"
+                          data-mod-desc="Compacts blockstate and baked-model allocations in JVM heap memory so modded Fabric profiles stay responsive on standard RAM budgets.">
+                    <strong>FerriteCore</strong>
+                    <span class="mono">Memory</span>
+                  </button>
+                  <button type="button" class="mod-row" role="tab" aria-selected="false"
+                          data-mod-name="ImmediatelyFast"
+                          data-mod-role="Immediate-Mode Draw Batching"
+                          data-mod-desc="Batches HUD elements, text rendering, and entity draw calls to eliminate UI bottlenecks during intense PvP or crowded lobbies.">
+                    <strong>ImmediatelyFast</strong>
+                    <span class="mono">HUD / UI</span>
+                  </button>
+                  <button type="button" class="mod-row" role="tab" aria-selected="false"
+                          data-mod-name="EntityCulling"
+                          data-mod-role="Async Visibility Tracing"
+                          data-mod-desc="Skips rendering hidden mobs, chests, and tile entities occluded behind walls using asynchronous path-tracing queries.">
+                    <strong>EntityCulling</strong>
+                    <span class="mono">Culling</span>
+                  </button>
+                </div>
+
+                <div class="stage-mod-inspector">
+                  <div class="inspector-kicker mono">INCLUDED IN v1.3.0 DEFAULT PROFILES</div>
+                  <h3 class="inspector-title" id="modInspectorName">Sodium</h3>
+                  <p class="inspector-role" id="modInspectorRole">Chunk &amp; Vertex Renderer</p>
+                  <p class="inspector-desc" id="modInspectorDesc">
+                    Replaces Minecraft's OpenGL rendering pipeline with modern multi-draw batching and aggressive occlusion culling without altering vanilla visuals.
+                  </p>
+                  <div class="inspector-footer-specs mono">
+                    <span>Loader: Fabric 0.20.1</span>
+                    <span>GC: Tuned G1GC Flags</span>
+                    <span>Source: Built-in + Modrinth</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Skins & Capes Bridge (from ota/manifest.json & index.html) -->
+            <div class="stage-panel" role="tabpanel" id="panel-skins" aria-labelledby="tab-skins" hidden>
+              <div class="stage-skins-layout">
+                <div class="stage-skins-controls">
+                  <div class="inspector-kicker mono">POWERED BY LYCHEE-SKINS-BRIDGE.JAR</div>
+                  <h3 class="inspector-title">Skins &amp; Capes Sync</h3>
+                  <p class="inspector-desc">
+                    Upload local PNG skin files, look up skins by username, toggle arm geometry, and apply Lychee capes across both Microsoft and Offline accounts.
+                  </p>
+
+                  <div class="skin-toggle-group">
+                    <span class="control-label">Player Model Arms</span>
+                    <div class="segmented-switch" role="group" aria-label="Skin arm model selector">
+                      <button type="button" class="seg-btn active" data-skin-arm="Classic (4px wide)">Classic (4px)</button>
+                      <button type="button" class="seg-btn" data-skin-arm="Slim (3px Alex)">Slim (3px)</button>
+                    </div>
+                  </div>
+
+                  <div class="skin-toggle-group">
+                    <span class="control-label">Skin Input Source</span>
+                    <div class="segmented-switch" role="group" aria-label="Skin input source selector">
+                      <button type="button" class="seg-btn active" data-skin-source="Custom PNG upload">PNG Upload</button>
+                      <button type="button" class="seg-btn" data-skin-source="Username lookup">Username</button>
+                      <button type="button" class="seg-btn" data-skin-source="Lychee Cape sync">Lychee Cape</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="stage-skins-summary">
+                  <div class="bridge-status-card">
+                    <div class="bridge-row">
+                      <span class="bridge-key">OTA Bridge Artifact</span>
+                      <code class="mono">lychee-skins-bridge.jar</code>
+                    </div>
+                    <div class="bridge-row">
+                      <span class="bridge-key">Artifact Size</span>
+                      <span class="mono">48,050 bytes</span>
+                    </div>
+                    <div class="bridge-row">
+                      <span class="bridge-key">Active Arm Model</span>
+                      <strong id="skinArmPreview">Classic (4px wide)</strong>
+                    </div>
+                    <div class="bridge-row">
+                      <span class="bridge-key">Active Source</span>
+                      <strong id="skinSourcePreview">Custom PNG upload</strong>
+                    </div>
+                    <div class="bridge-row">
+                      <span class="bridge-key">Cosmetics &amp; Auras</span>
+                      <span class="status-tag-soon">82+ cosmetics + Amethyst Geode</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </aside>
+        </div>
       </div>
     </section>
 
+    <!-- Section 3: Unified Multi-Platform Download Hub (Inspired by galaclient.com #platforms) -->
     <section class="section" id="download">
       <div class="container">
-        <div class="section-header">
-          <div>
+        <div class="download-hub spotlight-surface" data-spotlight>
+          <div class="hub-header">
             <h2 class="section-title">Download Lychee Client</h2>
-            <p class="section-desc">Desktop Windows builds include Skins &amp; Capes sync and automatic Java runtime provisioning, alongside Lychee Client Mobile for Android Java Edition.</p>
+            <p class="section-desc">
+              Choose your target platform to inspect build format, file size, and SHA-256 checksums before downloading.
+            </p>
           </div>
-        </div>
 
-        <div class="download-grid">
-          <article class="obsidian-card download-card download-card--featured">
-            <div class="download-head">
+          <div class="platform-tabs" role="tablist" aria-label="Target platform">
+            <button type="button" class="platform-pill active" role="tab" aria-selected="true" aria-controls="platform-win-setup" id="ptab-win-setup" data-platform="win-setup">
+              <svg width="16" height="16" aria-hidden="true"><use href="#ico-windows"/></svg>
+              <span>Windows Installer</span>
+            </button>
+            <button type="button" class="platform-pill" role="tab" aria-selected="false" aria-controls="platform-win-portable" id="ptab-win-portable" data-platform="win-portable">
+              <svg width="16" height="16" aria-hidden="true"><use href="#ico-terminal"/></svg>
+              <span>Windows Portable</span>
+            </button>
+            <button type="button" class="platform-pill" role="tab" aria-selected="false" aria-controls="platform-android" id="ptab-android" data-platform="android">
+              <svg width="16" height="16" aria-hidden="true"><use href="#ico-android"/></svg>
+              <span>Android Mobile</span>
+            </button>
+          </div>
+
+          <!-- Platform Panel 1: Windows Setup -->
+          <div class="platform-panel active" role="tabpanel" id="platform-win-setup" aria-labelledby="ptab-win-setup">
+            <div class="platform-card-head">
               <div>
-                <h3 class="download-title">Lychee Client Setup.exe</h3>
-                <p style="font-size:0.875rem;color:var(--ink-secondary);margin-top:4px;">Recommended NSIS installer with Start Menu &amp; Desktop shortcuts.</p>
+                <h3 class="platform-build-title">Lychee Client Setup.exe</h3>
+                <p class="platform-build-desc">Recommended NSIS installer with Start Menu and Desktop shortcuts, automatic Java provisioning, and OTA update support.</p>
               </div>
-              <span class="download-tag download-tag--primary">Recommended</span>
+              <span class="build-badge build-badge--accent">v1.3.0 &bull; Recommended</span>
             </div>
 
-            <div class="download-specs">
-              <div>
+            <div class="specs-strip">
+              <div class="spec-cell">
                 <span class="spec-label">Format</span>
-                <span class="spec-value">NSIS Installer</span>
+                <span class="spec-val">NSIS Installer (.exe)</span>
               </div>
-              <div>
-                <span class="spec-label">Size</span>
-                <span class="spec-value mono">114.3 MB</span>
+              <div class="spec-cell">
+                <span class="spec-label">File Size</span>
+                <span class="spec-val mono">114.3 MB</span>
               </div>
-              <div>
-                <span class="spec-label">Platform</span>
-                <span class="spec-value">Win 10 / 11 x64</span>
+              <div class="spec-cell">
+                <span class="spec-label">Operating System</span>
+                <span class="spec-val">Windows 10 / 11 (x64)</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">Content Build</span>
+                <span class="spec-val mono">2026.12.11.6</span>
               </div>
             </div>
 
-            <div class="checksum-box">
-              <code class="checksum-code mono" id="setupHashText" title="SHA-256">SHA256: 50C6A0DB71CBCBC0020003C8F042DEECD6B95005B859C705AF505B9778D6519F</code>
-              <button type="button" class="copy-mini-btn" data-copy="50C6A0DB71CBCBC0020003C8F042DEECD6B95005B859C705AF505B9778D6519F" data-copy-label="Setup SHA-256">Copy SHA-256</button>
+            <div class="checksum-bar">
+              <span class="checksum-prefix mono">SHA-256</span>
+              <code class="checksum-hash mono" title="50C6A0DB71CBCBC0020003C8F042DEECD6B95005B859C705AF505B9778D6519F">50C6A0DB71CBCBC0020003C8F042DEECD6B95005B859C705AF505B9778D6519F</code>
+              <button type="button" class="copy-btn" data-copy="50C6A0DB71CBCBC0020003C8F042DEECD6B95005B859C705AF505B9778D6519F" data-copy-label="Setup SHA-256">
+                <svg width="15" height="15" aria-hidden="true"><use href="#ico-copy"/></svg>
+                <span>Copy</span>
+              </button>
             </div>
 
-            <div class="download-actions">
-              <a href="downloads/Lychee%20Client%20Setup.exe" download="Lychee Client Setup.exe" class="btn-primary-lg" data-download-type="setup">
-                Download Installer (.exe)
+            <div class="platform-card-actions">
+              <a href="downloads/Lychee%20Client%20Setup.exe" download="Lychee Client Setup.exe" class="btn btn-primary btn-download-main" data-download-type="setup">
+                <svg width="17" height="17" aria-hidden="true"><use href="#ico-download"/></svg>
+                <span>Download Installer (.exe)</span>
               </a>
+              <button type="button" class="btn btn-bevel" data-open-reqs>
+                <svg width="16" height="16" aria-hidden="true"><use href="#ico-shield-check"/></svg>
+                <span>Verify &amp; system specs</span>
+              </button>
             </div>
-          </article>
 
-          <article class="obsidian-card download-card">
-            <div class="download-head">
+            <p class="platform-footnote">
+              Windows SmartScreen notice: on unsigned community builds, click <strong>More info</strong> then <strong>Run anyway</strong>, or verify the SHA-256 above in PowerShell. Profiles install to <code class="mono">%APPDATA%\.lycheeclient</code>.
+            </p>
+          </div>
+
+          <!-- Platform Panel 2: Windows Portable -->
+          <div class="platform-panel" role="tabpanel" id="platform-win-portable" aria-labelledby="ptab-win-portable" hidden>
+            <div class="platform-card-head">
               <div>
-                <h3 class="download-title">Lychee Client.exe</h3>
-                <p style="font-size:0.875rem;color:var(--ink-secondary);margin-top:4px;">Single standalone executable — run straight from any folder.</p>
+                <h3 class="platform-build-title">Lychee Client.exe (Portable)</h3>
+                <p class="platform-build-desc">Single standalone Windows executable with zero installation wizard. Launch directly from any local or USB directory.</p>
               </div>
-              <span class="download-tag">Portable</span>
+              <span class="build-badge">v1.3.0 &bull; Portable</span>
             </div>
 
-            <div class="download-specs">
-              <div>
+            <div class="specs-strip">
+              <div class="spec-cell">
                 <span class="spec-label">Format</span>
-                <span class="spec-value">Portable EXE</span>
+                <span class="spec-val">Portable EXE</span>
               </div>
-              <div>
-                <span class="spec-label">Size</span>
-                <span class="spec-value mono">106.4 MB</span>
+              <div class="spec-cell">
+                <span class="spec-label">File Size</span>
+                <span class="spec-val mono">106.4 MB</span>
               </div>
-              <div>
-                <span class="spec-label">Platform</span>
-                <span class="spec-value">Win 10 / 11 x64</span>
+              <div class="spec-cell">
+                <span class="spec-label">Operating System</span>
+                <span class="spec-val">Windows 10 / 11 (x64)</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">Content Build</span>
+                <span class="spec-val mono">2026.12.11.6</span>
               </div>
             </div>
 
-            <div class="checksum-box">
-              <code class="checksum-code mono" id="portableHashText" title="SHA-256">SHA256: F854CBA256FDB6754B37A9F153E9AD470A1408B646F4CAEE75A40D5A35546239</code>
-              <button type="button" class="copy-mini-btn" data-copy="F854CBA256FDB6754B37A9F153E9AD470A1408B646F4CAEE75A40D5A35546239" data-copy-label="Portable SHA-256">Copy SHA-256</button>
+            <div class="checksum-bar">
+              <span class="checksum-prefix mono">SHA-256</span>
+              <code class="checksum-hash mono" title="F854CBA256FDB6754B37A9F153E9AD470A1408B646F4CAEE75A40D5A35546239">F854CBA256FDB6754B37A9F153E9AD470A1408B646F4CAEE75A40D5A35546239</code>
+              <button type="button" class="copy-btn" data-copy="F854CBA256FDB6754B37A9F153E9AD470A1408B646F4CAEE75A40D5A35546239" data-copy-label="Portable SHA-256">
+                <svg width="15" height="15" aria-hidden="true"><use href="#ico-copy"/></svg>
+                <span>Copy</span>
+              </button>
             </div>
 
-            <div class="download-actions">
-              <a href="downloads/Lychee%20Client.exe" download="Lychee Client.exe" class="btn-secondary-lg" data-download-type="portable">
-                Download Portable (.exe)
+            <div class="platform-card-actions">
+              <a href="downloads/Lychee%20Client.exe" download="Lychee Client.exe" class="btn btn-primary btn-download-main" data-download-type="portable">
+                <svg width="17" height="17" aria-hidden="true"><use href="#ico-download"/></svg>
+                <span>Download Portable (.exe)</span>
               </a>
+              <button type="button" class="btn btn-bevel" data-open-reqs>
+                <svg width="16" height="16" aria-hidden="true"><use href="#ico-shield-check"/></svg>
+                <span>Verify &amp; system specs</span>
+              </button>
             </div>
-          </article>
 
-          <article class="obsidian-card download-card download-card--wide" id="mobile-download">
-            <div class="download-head">
+            <p class="platform-footnote">
+              Game instances and runtimes remain isolated under <code class="mono">%APPDATA%\.lycheeclient</code> so your mods and saves carry across updates.
+            </p>
+          </div>
+
+          <!-- Platform Panel 3: Android Mobile -->
+          <div class="platform-panel" role="tabpanel" id="platform-android" aria-labelledby="ptab-android" hidden>
+            <div class="platform-card-head">
               <div>
-                <h3 class="download-title">Lychee Client Mobile (.apk)</h3>
-                <p style="font-size:0.875rem;color:var(--ink-secondary);margin-top:4px;">Play Minecraft: Java Edition on Android phones with Pojav/Mojo-style on-screen touch controls, Fabric/Forge/Modrinth support, and LycheeMC pre-pinned.</p>
+                <h3 class="platform-build-title">Lychee Client Mobile (.apk)</h3>
+                <p class="platform-build-desc">Play Minecraft: Java Edition on Android devices with Pojav/Mojo-style on-screen touch controls, Fabric/Forge/Modrinth support, and LycheeMC pre-pinned.</p>
               </div>
-              <span class="download-tag download-tag--primary">Android</span>
+              <span class="build-badge build-badge--accent">v1.0.0-ota &bull; Android</span>
             </div>
 
-            <div class="download-specs">
-              <div>
+            <div class="specs-strip">
+              <div class="spec-cell">
                 <span class="spec-label">Format</span>
-                <span class="spec-value">Android APK</span>
+                <span class="spec-val">Android APK</span>
               </div>
-              <div>
-                <span class="spec-label">Controls</span>
-                <span class="spec-value">Custom Touch UI</span>
+              <div class="spec-cell">
+                <span class="spec-label">Input</span>
+                <span class="spec-val">Custom Touch UI</span>
               </div>
-              <div>
-                <span class="spec-label">Platform</span>
-                <span class="spec-value">Android 5.0+ (Java Ed.)</span>
+              <div class="spec-cell">
+                <span class="spec-label">Compatibility</span>
+                <span class="spec-val">Android 5.0+ (Java Ed.)</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label">Updates</span>
+                <span class="spec-val">Built-in OTA Checker</span>
               </div>
             </div>
 
-            <div class="download-actions">
-              <a href="https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile.apk" download="Lychee-Client-Mobile.apk" class="btn-primary-lg" data-download-type="android">
-                Download Mobile APK (Full Runtime)
+            <div class="platform-card-actions">
+              <a href="https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile.apk" download="Lychee-Client-Mobile.apk" class="btn btn-primary btn-download-main" data-download-type="android">
+                <svg width="17" height="17" aria-hidden="true"><use href="#ico-android"/></svg>
+                <span>Download Full Runtime APK</span>
               </a>
-              <a href="https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile-NoRuntime.apk" download="Lychee-Client-Mobile-NoRuntime.apk" class="btn-secondary-lg" data-download-type="androidNoRuntime">
-                Download Lightweight APK (No Runtime)
+              <a href="https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile-NoRuntime.apk" download="Lychee-Client-Mobile-NoRuntime.apk" class="btn btn-bevel" data-download-type="androidNoRuntime">
+                <svg width="17" height="17" aria-hidden="true"><use href="#ico-download"/></svg>
+                <span>Lightweight APK (No Runtime)</span>
               </a>
             </div>
-          </article>
-        </div>
 
-        <div class="obsidian-card install-notes">
-          <p>
-            <strong>Windows SmartScreen note:</strong> If Windows shows "Windows protected your PC" on an unsigned community build, click
-            <strong>More info</strong> &rarr; <strong>Run anyway</strong>, or compare the SHA-256 above before running. Game profiles live under
-            <code class="mono">%APPDATA%\.lycheeclient</code>.
-          </p>
+            <p class="platform-footnote">
+              Published directly from <a href="https://github.com/Viraj0071/lychee-client-mobile/releases/latest" target="_blank" rel="noopener noreferrer" class="text-link">Viraj0071/lychee-client-mobile</a> (LGPLv3 open-source). Choose Full Runtime for first-time installs.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Section 4: Master-Detail Version Explorer (Compact & High-Hierarchy, Zero 9-Card Mobile Bloat) -->
     <section class="section" id="versions">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header-row">
           <div>
-            <h2 class="section-title">All 9 pre-configured versions</h2>
-            <p class="section-desc">Switch between modern 26.x drops, 1.21.x SMP builds, and classic 1.8.9 PvP without manually swapping Java installs.</p>
+            <h2 class="section-title">9 pre-configured versions</h2>
+            <p class="section-desc">
+              Switch seamlessly between 26.x drops, 1.21.x SMP profiles, and 1.8.9 PvP without manually managing Java versions.
+            </p>
           </div>
 
-          <div class="filter-bar" role="group" aria-label="Filter versions by generation">
-            <button type="button" class="filter-pill active" data-filter="all">All (9)</button>
-            <button type="button" class="filter-pill" data-filter="26">26.x (Java 25)</button>
-            <button type="button" class="filter-pill" data-filter="1.21">1.21.x (Java 21)</button>
-            <button type="button" class="filter-pill" data-filter="1.8">1.8.9 (Java 8)</button>
+          <div class="filter-bar" role="tablist" aria-label="Filter Minecraft versions by Java runtime">
+            <button type="button" class="filter-pill active" role="tab" aria-selected="true" data-filter="all">All (9)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="26">26.x (Java 25)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="1.21">1.21.x (Java 21)</button>
+            <button type="button" class="filter-pill" role="tab" aria-selected="false" data-filter="1.8">1.8.9 (Java 8)</button>
           </div>
         </div>
 
-        <div class="versions-grid" id="versionsGrid">
-          <article class="obsidian-card version-card" data-group="1.21">
-            <div class="version-art">
-              <img src="assets/versions/mayhem-1-21-11.webp" alt="1.21.11 Mounts of Mayhem artwork" loading="lazy">
-              <span class="version-art-badge mono">Java 21</span>
-            </div>
-            <div class="version-body">
-              <div class="version-head-row">
-                <h3 class="version-name">1.21.11 &bull; Fandom</h3>
-                <span class="version-loader">Fabric 0.20.1</span>
-              </div>
-              <p class="version-note">Primary profile with Skins &amp; Capes bridge and pre-tuned performance defaults.</p>
-              <div class="version-footer mono"><span>Folder: profiles/Fandom</span><span>Default</span></div>
-            </div>
-          </article>
+        <div class="version-explorer">
+          <div class="version-list" id="versionList" role="listbox" aria-label="Pre-configured Minecraft profiles">
+            <button type="button" class="version-row active" role="option" aria-selected="true" data-group="1.21"
+                    data-title="1.21.11 | Fandom"
+                    data-loader="Fabric 0.20.1"
+                    data-java="Java 21"
+                    data-folder="profiles/Fandom"
+                    data-tag="Default Profile"
+                    data-note="Primary profile with Skins &amp; Capes bridge and pre-tuned performance defaults."
+                    data-img="assets/versions/mayhem-1-21-11.webp"
+                    data-alt="1.21.11 Mounts of Mayhem artwork">
+              <span class="vr-main">
+                <strong class="vr-name">1.21.11 &bull; Fandom</strong>
+                <span class="vr-loader">Fabric 0.20.1</span>
+              </span>
+              <span class="vr-meta">
+                <span class="vr-tag">Default</span>
+                <span class="vr-java mono">Java 21</span>
+              </span>
+            </button>
 
-          <article class="obsidian-card version-card" data-group="26">
-            <div class="version-art">
-              <img src="assets/versions/tiny-takeover.jpg" alt="26.4 Tiny Takeover artwork" loading="lazy">
-              <span class="version-art-badge mono">Java 25</span>
-            </div>
-            <div class="version-body">
-              <div class="version-head-row">
-                <h3 class="version-name">26.4</h3>
-                <span class="version-loader">Fabric 0.20.1</span>
-              </div>
-              <p class="version-note">Latest release running cleanly on Mojang Java 25 (<code class="mono">java-runtime-epsilon</code>).</p>
-              <div class="version-footer mono"><span>Folder: profiles/26.4-Fabric</span><span>Latest</span></div>
-            </div>
-          </article>
+            <button type="button" class="version-row" role="option" aria-selected="false" data-group="26"
+                    data-title="26.4 | Tiny Takeover"
+                    data-loader="Fabric 0.20.1"
+                    data-java="Java 25"
+                    data-folder="profiles/26.4-Fabric"
+                    data-tag="Latest Release"
+                    data-note="Latest Minecraft drop running cleanly on Mojang Java 25 (java-runtime-epsilon)."
+                    data-img="assets/versions/tiny-takeover.jpg"
+                    data-alt="26.4 Tiny Takeover artwork">
+              <span class="vr-main">
+                <strong class="vr-name">26.4</strong>
+                <span class="vr-loader">Fabric 0.20.1</span>
+              </span>
+              <span class="vr-meta">
+                <span class="vr-tag">Latest</span>
+                <span class="vr-java mono">Java 25</span>
+              </span>
+            </button>
 
-          <article class="obsidian-card version-card" data-group="26">
-            <div class="version-art">
-              <img src="assets/versions/cave-26-3.webp" alt="26.3 artwork" loading="lazy">
-              <span class="version-art-badge mono">Java 25</span>
-            </div>
-            <div class="version-body">
-              <div class="version-head-row">
-                <h3 class="version-name">26.3</h3>
-                <span class="version-loader">Fabric 0.20.1</span>
-              </div>
-              <p class="version-note">Full Sodium, Iris, FerriteCore, Lithium, and Lychee HUD support.</p>
-              <div class="version-footer mono"><span>Folder: profiles/26.3-Fabric</span><span>Modded</span></div>
-            </div>
-          </article>
+            <button type="button" class="version-row" role="option" aria-selected="false" data-group="26"
+                    data-title="26.3 | Modded Fabric"
+                    data-loader="Fabric 0.20.1"
+                    data-java="Java 25"
+                    data-folder="profiles/26.3-Fabric"
+                    data-tag="Modded"
+                    data-note="Full Sodium, Iris, FerriteCore, Lithium, and Lychee HUD support."
+                    data-img="assets/versions/cave-26-3.webp"
+                    data-alt="26.3 Cave artwork">
+              <span class="vr-main">
+                <strong class="vr-name">26.3</strong>
+                <span class="vr-loader">Fabric 0.20.1</span>
+              </span>
+              <span class="vr-meta">
+                <span class="vr-tag">Modded</span>
+                <span class="vr-java mono">Java 25</span>
+              </span>
+            </button>
 
-          <article class="obsidian-card version-card" data-group="26">
-            <div class="version-art">
-              <img src="assets/versions/tiny-26-2.webp" alt="26.2 artwork" loading="lazy">
-              <span class="version-art-badge mono">Java 25</span>
-            </div>
-            <div class="version-body">
-              <div class="version-head-row">
-                <h3 class="version-name">26.2</h3>
-                <span class="version-loader">Fabric 0.20.1</span>
-              </div>
-              <p class="version-note">Isolated Fabric setup ready for SMP and Modrinth packs.</p>
-              <div class="version-footer mono"><span>Folder: profiles/26.2-Fabric</span><span>Release</span></div>
-            </div>
-          </article>
+            <button type="button" class="version-row" role="option" aria-selected="false" data-group="26"
+                    data-title="26.2 | SMP Ready"
+                    data-loader="Fabric 0.20.1"
+                    data-java="Java 25"
+                    data-folder="profiles/26.2-Fabric"
+                    data-tag="Release"
+                    data-note="Isolated Fabric setup ready for SMP servers and Modrinth packs."
+                    data-img="assets/versions/tiny-26-2.webp"
+                    data-alt="26.2 artwork">
+              <span class="vr-main">
+                <strong class="vr-name">26.2</strong>
+                <span class="vr-loader">Fabric 0.20.1</span>
+              </span>
+              <span class="vr-meta">
+                <span class="vr-tag">Release</span>
+                <span class="vr-java mono">Java 25</span>
+              </span>
+            </button>
 
-          <article class="obsidian-card version-card" data-group="26">
-            <div class="version-art">
-              <img src="assets/versions/tiny-takeover.jpg" alt="26.1.2 artwork" loading="lazy">
-              <span class="version-art-badge mono">Java 25</span>
-            </div>
-            <div class="version-body">
-              <div class="version-head-row">
-                <h3 class="version-name">26.1.2</h3>
-                <span class="version-loader">Fabric 0.20.1</span>
-              </div>
-              <p class="version-note">Legacy 26.x drop support with automatic runtime matching.</p>
-              <div class="version-footer mono"><span>Folder: profiles/26.1.2-Fabric</span><span>Release</span></div>
-            </div>
-          </article>
+            <button type="button" class="version-row" role="option" aria-selected="false" data-group="26"
+                    data-title="26.1.2 | Drop Support"
+                    data-loader="Fabric 0.20.1"
+                    data-java="Java 25"
+                    data-folder="profiles/26.1.2-Fabric"
+                    data-tag="Release"
+                    data-note="Early 26.x drop support with automatic Mojang runtime matching."
+                    data-img="assets/versions/tiny-takeover.jpg"
+                    data-alt="26.1.2 artwork">
+              <span class="vr-main">
+                <strong class="vr-name">26.1.2</strong>
+                <span class="vr-loader">Fabric 0.20.1</span>
+              </span>
+              <span class="vr-meta">
+                <span class="vr-tag">Release</span>
+                <span class="vr-java mono">Java 25</span>
+              </span>
+            </button>
 
-          <article class="obsidian-card version-card" data-group="1.21">
-            <div class="version-art">
-              <img src="assets/versions/copper-age-1-21-10.jpg" alt="1.21.10 Copper Age artwork" loading="lazy">
-              <span class="version-art-badge mono">Java 21</span>
-            </div>
-            <div class="version-body">
-              <div class="version-head-row">
-                <h3 class="version-name">1.21.10</h3>
-                <span class="version-loader">Fabric 0.20.1</span>
-              </div>
-              <p class="version-note">The Copper Age build tuned for smooth world-gen and low GC pauses.</p>
-              <div class="version-footer mono"><span>Folder: profiles/1.21.10-Fabric</span><span>Release</span></div>
-            </div>
-          </article>
+            <button type="button" class="version-row" role="option" aria-selected="false" data-group="1.21"
+                    data-title="1.21.10 | Copper Age"
+                    data-loader="Fabric 0.20.1"
+                    data-java="Java 21"
+                    data-folder="profiles/1.21.10-Fabric"
+                    data-tag="Release"
+                    data-note="The Copper Age build tuned for smooth world generation and low GC pauses."
+                    data-img="assets/versions/copper-age-1-21-10.jpg"
+                    data-alt="1.21.10 Copper Age artwork">
+              <span class="vr-main">
+                <strong class="vr-name">1.21.10</strong>
+                <span class="vr-loader">Fabric 0.20.1</span>
+              </span>
+              <span class="vr-meta">
+                <span class="vr-tag">Release</span>
+                <span class="vr-java mono">Java 21</span>
+              </span>
+            </button>
 
-          <article class="obsidian-card version-card" data-group="1.21">
-            <div class="version-art">
-              <img src="assets/versions/mayhem-1-21-11.webp" alt="1.21.4 artwork" loading="lazy">
-              <span class="version-art-badge mono">Java 21</span>
-            </div>
-            <div class="version-body">
-              <div class="version-head-row">
-                <h3 class="version-name">1.21.4</h3>
-                <span class="version-loader">Fabric 0.20.1</span>
-              </div>
-              <p class="version-note">Popular SMP release with Sodium, Iris shaders, and HUD support.</p>
-              <div class="version-footer mono"><span>Folder: profiles/1.21.4-Fabric</span><span>Popular</span></div>
-            </div>
-          </article>
+            <button type="button" class="version-row" role="option" aria-selected="false" data-group="1.21"
+                    data-title="1.21.4 | Popular SMP"
+                    data-loader="Fabric 0.20.1"
+                    data-java="Java 21"
+                    data-folder="profiles/1.21.4-Fabric"
+                    data-tag="Popular"
+                    data-note="Popular SMP release with Sodium, Iris shaders, and Lychee HUD support."
+                    data-img="assets/versions/mayhem-1-21-11.webp"
+                    data-alt="1.21.4 artwork">
+              <span class="vr-main">
+                <strong class="vr-name">1.21.4</strong>
+                <span class="vr-loader">Fabric 0.20.1</span>
+              </span>
+              <span class="vr-meta">
+                <span class="vr-tag">Popular</span>
+                <span class="vr-java mono">Java 21</span>
+              </span>
+            </button>
 
-          <article class="obsidian-card version-card" data-group="1.21">
-            <div class="version-art">
-              <img src="assets/versions/tricky-trials-1-21-1.jpg" alt="1.21.1 Tricky Trials artwork" loading="lazy">
-              <span class="version-art-badge mono">Java 21</span>
-            </div>
-            <div class="version-body">
-              <div class="version-head-row">
-                <h3 class="version-name">1.21.1</h3>
-                <span class="version-loader">Fabric 0.20.1</span>
-              </div>
-              <p class="version-note">Broadest Fabric modpack compatibility across 1.21 servers.</p>
-              <div class="version-footer mono"><span>Folder: profiles/1.21.1-Fabric</span><span>LTS Mods</span></div>
-            </div>
-          </article>
+            <button type="button" class="version-row" role="option" aria-selected="false" data-group="1.21"
+                    data-title="1.21.1 | Tricky Trials"
+                    data-loader="Fabric 0.20.1"
+                    data-java="Java 21"
+                    data-folder="profiles/1.21.1-Fabric"
+                    data-tag="LTS Mods"
+                    data-note="Broadest Fabric modpack compatibility across established 1.21 servers."
+                    data-img="assets/versions/tricky-trials-1-21-1.jpg"
+                    data-alt="1.21.1 Tricky Trials artwork">
+              <span class="vr-main">
+                <strong class="vr-name">1.21.1</strong>
+                <span class="vr-loader">Fabric 0.20.1</span>
+              </span>
+              <span class="vr-meta">
+                <span class="vr-tag">LTS Mods</span>
+                <span class="vr-java mono">Java 21</span>
+              </span>
+            </button>
 
-          <article class="obsidian-card version-card" data-group="1.8">
-            <div class="version-art">
-              <img src="assets/versions/ocean-monument-1-8-9.jpg" alt="1.8.9 Ocean Monument artwork" loading="lazy">
-              <span class="version-art-badge mono">Java 8</span>
+            <button type="button" class="version-row" role="option" aria-selected="false" data-group="1.8"
+                    data-title="1.8.9 | PvP Classic"
+                    data-loader="Vanilla"
+                    data-java="Java 8"
+                    data-folder="profiles/1.8.9-PvP"
+                    data-tag="PvP Classic"
+                    data-note="Dedicated Java 8 profile with safe legacy JVM flags and clean multiplayer list."
+                    data-img="assets/versions/ocean-monument-1-8-9.jpg"
+                    data-alt="1.8.9 Ocean Monument artwork">
+              <span class="vr-main">
+                <strong class="vr-name">1.8.9 &bull; PvP</strong>
+                <span class="vr-loader">Vanilla</span>
+              </span>
+              <span class="vr-meta">
+                <span class="vr-tag">PvP Classic</span>
+                <span class="vr-java mono">Java 8</span>
+              </span>
+            </button>
+
+            <div class="version-empty-state" id="versionEmptyState" hidden>
+              <p>No profiles matched this filter.</p>
+              <button type="button" class="btn btn-bevel" id="resetVersionFilterBtn">Show all 9 versions</button>
             </div>
-            <div class="version-body">
-              <div class="version-head-row">
-                <h3 class="version-name">1.8.9 &bull; PvP</h3>
-                <span class="version-loader">Vanilla</span>
+          </div>
+
+          <aside class="version-inspector" aria-live="polite" aria-label="Selected Minecraft version details">
+            <div class="vi-art">
+              <img src="assets/versions/mayhem-1-21-11.webp" alt="1.21.11 Mounts of Mayhem artwork" width="1170" height="500" id="viArtwork">
+              <span class="vi-runtime-badge mono" id="viJava">Java 21</span>
+            </div>
+
+            <div class="vi-body">
+              <div class="vi-top">
+                <span class="vi-tag mono" id="viTag">Default Profile</span>
+                <span class="vi-loader" id="viLoader">Fabric 0.20.1</span>
               </div>
-              <p class="version-note">Dedicated Java 8 profile with safe legacy JVM flags and clean server list.</p>
-              <div class="version-footer mono"><span>Folder: profiles/1.8.9-PvP</span><span>PvP Classic</span></div>
+              <h3 class="vi-title" id="viTitle">1.21.11 | Fandom</h3>
+              <p class="vi-note" id="viNote">
+                Primary profile with Skins &amp; Capes bridge and pre-tuned performance defaults.
+              </p>
+
+              <div class="vi-path-row">
+                <svg width="16" height="16" aria-hidden="true"><use href="#ico-folder"/></svg>
+                <code class="mono" id="viFolder">%APPDATA%\.lycheeclient\profiles\Fandom</code>
+              </div>
             </div>
-          </article>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Built to launch without friction</h2>
-            <p class="section-desc">Focused engineering under the hood instead of bloated overlays.</p>
-          </div>
+    <!-- Section 5: Asymmetric Editorial Architecture & v1.3.0 Release Notes (Distinct Rhythm) -->
+    <section class="section" id="architecture">
+      <div class="container architecture-split">
+        <div class="arch-intro">
+          <div class="arch-kicker mono">RELEASE v1.3.0 &bull; CONTENT 2026.12.11.6</div>
+          <h2 class="section-title">Engineered for clean profiles and reliable updates.</h2>
+          <p class="section-desc">
+            Every release focuses on practical launcher stability: isolated directories, verified Java runtime matching, and lightweight optimization mods instead of heavy overlays.
+          </p>
+          <a href="ota/manifest.json" target="_blank" rel="noopener noreferrer" class="arch-manifest-link mono">
+            <span>Inspect live OTA manifest.json</span>
+            <svg width="15" height="15" aria-hidden="true"><use href="#ico-arrow-up-right"/></svg>
+          </a>
         </div>
 
-        <div class="bento-grid">
-          <article class="obsidian-card bento-tile bento-span-7">
+        <div class="arch-ledger">
+          <div class="arch-item">
+            <div class="arch-num mono">01</div>
             <div>
               <h3>Automatic per-version Java provisioning</h3>
               <p>
-                Each version reads its required runtime automatically — Java 25 for 26.x, Java 21 for 1.21.x, and Java 8 for 1.8.9.
-                Missing runtimes download straight from Mojang into <code class="mono">.lycheeclient\runtime</code> on first launch.
+                Each launch checks its matching Mojang runtime: Java 25 for 26.x, Java 21 for 1.21.x, and Java 8 for 1.8.9. Missing runtimes install directly into <code class="mono">.lycheeclient\runtime</code> on first launch.
               </p>
             </div>
-            <div class="bento-metric-row mono">
-              <div class="metric-chip"><strong>26.x</strong> &rarr; Java 25.0.5</div>
-              <div class="metric-chip"><strong>1.21.x</strong> &rarr; Java 21</div>
-              <div class="metric-chip"><strong>1.8.9</strong> &rarr; Java 8</div>
-            </div>
-          </article>
+          </div>
 
-          <article class="obsidian-card bento-tile bento-span-5">
+          <div class="arch-item">
+            <div class="arch-num mono">02</div>
             <div>
-              <h3>Isolated profile directories</h3>
+              <h3>Hardened launcher with crash recovery</h3>
               <p>
-                Every version stores its own <code class="mono">mods</code>, <code class="mono">config</code>, <code class="mono">saves</code>,
-                and <code class="mono">shaderpacks</code> separately so modpacks never collide.
+                v1.3.0 introduces security hardening, crash recovery handling, real-time launch console logs, tuned G1GC flags, and one-click Modrinth mod installation isolated inside each profile folder.
               </p>
             </div>
-            <pre class="path-snippet mono">%APPDATA%\.lycheeclient\profiles\26.3-Fabric\mods</pre>
-          </article>
+          </div>
 
-          <article class="obsidian-card bento-tile bento-span-5">
+          <div class="arch-item">
+            <div class="arch-num mono">03</div>
             <div>
-              <h3>Skins, Capes &amp; Coming Soon Cosmetics</h3>
+              <h3>Microsoft &amp; Offline accounts with OTA hot-assets</h3>
               <p>
-                Upload custom PNG skins, fetch skins by username, toggle Classic/Slim arms, and equip Lychee capes synced directly in-game via
-                <code class="mono">lychee-skins-bridge.jar</code>. Custom 3D cosmetics are coming soon.
+                Sign in with Microsoft or play offline. Hot assets like <code class="mono">lychee-skins-bridge.jar</code> update over SHA-256 verified OTA manifests without waiting for a full installer rebuild.
               </p>
             </div>
-            <div class="bento-metric-row mono">
-              <div class="metric-chip"><strong>Skins</strong> &bull; Offline + MS</div>
-              <div class="metric-chip"><strong>Cosmetics</strong> &bull; Coming Soon</div>
-            </div>
-          </article>
-
-          <article class="obsidian-card bento-tile bento-span-7">
-            <div>
-              <h3>Fast startup &amp; Modrinth built in</h3>
-              <p>
-                Cached Fabric metadata, tuned G1GC flags for modern and legacy JVMs, real-time launch console logs, and one-click Modrinth mod installation per profile.
-              </p>
-            </div>
-            <div class="bento-metric-row mono">
-              <div class="metric-chip"><strong>Accounts</strong> &bull; Microsoft &amp; Offline</div>
-              <div class="metric-chip"><strong>Loader</strong> &bull; Fabric 0.20.1 + Vanilla</div>
-              <div class="metric-chip"><strong>UI</strong> &bull; Custom Lychee UI</div>
-            </div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Section 6: Official Partner Spotlight (LycheeMC Live Status with Loading/Online/Error States) -->
     <section class="section" id="lycheemc">
       <div class="container">
-        <article class="obsidian-card partner-card">
+        <article class="partner-showcase">
           <div class="partner-media">
-            <img src="assets/lycheemc-banner.jpg" alt="LycheeMC official network banner">
+            <img src="assets/lycheemc-banner.jpg" alt="LycheeMC official server artwork" width="1024" height="571" loading="lazy">
           </div>
-          <div class="partner-copy">
-            <h3>Official Partner: LycheeMC</h3>
-            <p>
-              Lychee Client pins <strong>LycheeMC</strong> at the top of your Multiplayer server list so you can join immediately after launch.
+
+          <div class="partner-body">
+            <div class="partner-kicker mono">OFFICIAL NETWORK</div>
+            <h2 class="partner-title">Lychee Client &times; LycheeMC</h2>
+            <p class="partner-desc">
+              LycheeMC comes pre-pinned at the top of your Multiplayer server list across both Windows desktop and Android builds so you can connect immediately after launch.
             </p>
-            <div class="ip-box">
-              <code class="mono" style="font-size:0.9375rem;font-weight:700;">play.lycheemc.fun</code>
-              <button type="button" class="copy-mini-btn" data-copy="play.lycheemc.fun" data-copy-label="Server IP">Copy IP</button>
+
+            <div class="ip-copy-bar">
+              <code class="mono ip-address">play.lycheemc.fun</code>
+              <button type="button" class="copy-btn" data-copy="play.lycheemc.fun" data-copy-label="Server IP play.lycheemc.fun">
+                <svg width="15" height="15" aria-hidden="true"><use href="#ico-copy"/></svg>
+                <span>Copy IP</span>
+              </button>
             </div>
-            <p class="mono" style="font-size:0.8125rem;color:var(--ink-muted);" id="partnerStatusLine">
-              Checking live server status...
-            </p>
+
+            <div class="server-live-row" id="partnerStatusBox" data-state="loading">
+              <div class="server-live-indicator">
+                <span class="status-dot" id="partnerStatusDot" aria-hidden="true"></span>
+                <span class="mono" id="partnerStatusLine">Checking play.lycheemc.fun status...</span>
+              </div>
+              <button type="button" class="retry-status-btn" id="retryStatusBtn" hidden>
+                <svg width="14" height="14" aria-hidden="true"><use href="#ico-refresh"/></svg>
+                <span>Retry</span>
+              </button>
+            </div>
           </div>
         </article>
       </div>
     </section>
   </main>
 
+  <!-- Compact 2-Zone Footer (Honest Links Only) -->
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>
-        <strong>Lychee Client v1.3.0</strong> &bull; Built for Minecraft 1.8.9 – 26.4 on Windows x64
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-row">
+          <img src="assets/logo.png" alt="" width="24" height="23">
+          <strong>Lychee Client v1.3.0</strong>
+        </div>
+        <p class="footer-note">
+          Minecraft Java Edition launcher for Windows x64 and Android. Not an official Minecraft product, and not approved by or associated with Mojang or Microsoft.
+        </p>
       </div>
-      <div class="footer-links">
-        <a href="#download">Downloads</a>
-        <a href="#versions">Versions</a>
-        <a href="downloads/Lychee%20Client%20Setup.exe" download="Lychee Client Setup.exe" data-download-type="setup">Installer (.exe)</a>
-        <a href="downloads/Lychee%20Client.exe" download="Lychee Client.exe" data-download-type="portable">Portable (.exe)</a>
-        <a href="#mobile-download">Android (.apk)</a>
+
+      <div class="footer-col">
+        <h4>Downloads</h4>
+        <a href="downloads/Lychee%20Client%20Setup.exe" download="Lychee Client Setup.exe" data-download-type="setup">Windows Installer (.exe)</a>
+        <a href="downloads/Lychee%20Client.exe" download="Lychee Client.exe" data-download-type="portable">Windows Portable (.exe)</a>
+        <a href="https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile.apk" download="Lychee-Client-Mobile.apk" data-download-type="android">Android Full APK</a>
+        <a href="https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile-NoRuntime.apk" download="Lychee-Client-Mobile-NoRuntime.apk" data-download-type="androidNoRuntime">Android No-Runtime APK</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Project</h4>
+        <a href="#versions">Version Matrix (9)</a>
+        <a href="#architecture">Release v1.3.0 Notes</a>
+        <button type="button" class="footer-btn-link" data-open-reqs>Checksums &amp; Requirements</button>
+        <a href="ota/manifest.json" target="_blank" rel="noopener noreferrer">OTA Manifest</a>
+        <a href="https://github.com/Viraj0071/lychee-client" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
       </div>
     </div>
   </footer>
 
+  <!-- Accessible Verification & System Requirements Modal (Glass Accent #2 of 2) -->
+  <div class="modal-backdrop" id="reqsModal" role="dialog" aria-modal="true" aria-labelledby="reqsModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <span class="modal-kicker mono">INTEGRITY &amp; SPECS</span>
+          <h2 id="reqsModalTitle">Verify Download &amp; Requirements</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeReqsBtn" aria-label="Close verification dialog">
+          <svg width="18" height="18" aria-hidden="true"><use href="#ico-close"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-section">
+        <h3>Verify Windows Installer via PowerShell</h3>
+        <div class="modal-code-row">
+          <code class="mono">Get-FileHash ".\Lychee Client Setup.exe" -Algorithm SHA256</code>
+          <button type="button" class="copy-btn" data-copy='Get-FileHash ".\Lychee Client Setup.exe" -Algorithm SHA256' data-copy-label="PowerShell command">
+            <svg width="14" height="14" aria-hidden="true"><use href="#ico-copy"/></svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <p class="modal-hint">
+          Expected Setup hash: <code class="mono">50C6A0DB71CBCBC0020003C8F042DEECD6B95005B859C705AF505B9778D6519F</code>
+        </p>
+        <p class="modal-hint">
+          Expected Portable hash: <code class="mono">F854CBA256FDB6754B37A9F153E9AD470A1408B646F4CAEE75A40D5A35546239</code>
+        </p>
+      </div>
+
+      <div class="modal-specs-grid">
+        <div class="modal-spec-box">
+          <h4>Windows Desktop</h4>
+          <p>Windows 10 or Windows 11 (64-bit). Automatic Mojang Java 8, 21, and 25 installation under <code class="mono">%APPDATA%\.lycheeclient</code>.</p>
+        </div>
+        <div class="modal-spec-box">
+          <h4>Android Mobile</h4>
+          <p>Android 5.0+ supporting Java Edition via custom touch controls, Fabric/Forge loaders, and Modrinth packs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="js/main.js"></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
