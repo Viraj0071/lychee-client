@@ -1,26 +1,12 @@
 // Set your GitHub owner/repo below if using a custom domain (on *.github.io it auto-detects owner & repo)
-const FALLBACK_GITHUB_OWNER = 'Viraj69rip';
+const FALLBACK_GITHUB_OWNER = 'Viraj0071';
 const FALLBACK_GITHUB_REPO = 'lychee-client';
+const MOBILE_GITHUB_REPO = 'lychee-client-mobile';
 
 function resolveDownloads() {
   const isLocal = location.protocol === 'file:' ||
     location.hostname === '127.0.0.1' ||
     location.hostname === 'localhost';
-
-  if (isLocal) {
-    return {
-      setup: {
-        url: 'downloads/Lychee%20Client%20Setup.exe',
-        filename: 'Lychee Client Setup.exe',
-        label: 'Windows Installer (97.8 MB)'
-      },
-      portable: {
-        url: 'downloads/Lychee%20Client.exe',
-        filename: 'Lychee Client.exe',
-        label: 'Portable Build (89.9 MB)'
-      }
-    };
-  }
 
   let owner = FALLBACK_GITHUB_OWNER;
   let repo = FALLBACK_GITHUB_REPO;
@@ -30,18 +16,49 @@ function resolveDownloads() {
     if (firstSeg) repo = firstSeg;
   }
 
+  const mobileReleaseBase = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(MOBILE_GITHUB_REPO)}/releases/latest/download`;
+  const mobileDownloads = {
+    android: {
+      url: `${mobileReleaseBase}/Lychee-Client-Mobile.apk`,
+      filename: 'Lychee-Client-Mobile.apk',
+      label: 'Android APK (Full Runtime)'
+    },
+    androidNoRuntime: {
+      url: `${mobileReleaseBase}/Lychee-Client-Mobile-NoRuntime.apk`,
+      filename: 'Lychee-Client-Mobile-NoRuntime.apk',
+      label: 'Android APK (No Runtime)'
+    }
+  };
+
+  if (isLocal) {
+    return {
+      setup: {
+        url: 'downloads/Lychee%20Client%20Setup.exe',
+        filename: 'Lychee Client Setup.exe',
+        label: 'Windows Installer (114.3 MB)'
+      },
+      portable: {
+        url: 'downloads/Lychee%20Client.exe',
+        filename: 'Lychee Client.exe',
+        label: 'Portable Build (106.4 MB)'
+      },
+      ...mobileDownloads
+    };
+  }
+
   const releaseBase = `https://github.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/releases/latest/download`;
   return {
     setup: {
       url: `${releaseBase}/Lychee-Client-Setup.exe`,
       filename: 'Lychee-Client-Setup.exe',
-      label: 'Windows Installer (97.8 MB)'
+      label: 'Windows Installer (114.3 MB)'
     },
     portable: {
       url: `${releaseBase}/Lychee-Client-Portable.exe`,
       filename: 'Lychee-Client-Portable.exe',
-      label: 'Portable Build (89.9 MB)'
-    }
+      label: 'Portable Build (106.4 MB)'
+    },
+    ...mobileDownloads
   };
 }
 

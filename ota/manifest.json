@@ -1,0 +1,31 @@
+{
+    "schemaVersion":  1,
+    "desktop":  {
+                    "appVersion":  "1.2.0",
+                    "contentVersion":  "2026.12.11.2",
+                    "notes":  "Animated hand auras \u0026 hats, 82 cosmetics catalog, and built-in Over-The-Air (OTA) updates.",
+                    "setupUrl":  "https://github.com/Viraj0071/lychee-client/releases/download/v1.2.0/Lychee-Client-Setup.exe",
+                    "setupSha256":  "fae6fc2623a49478ba69133921e741d2f3ea939fd96d450711e8276caed3c19c",
+                    "portableUrl":  "https://github.com/Viraj0071/lychee-client/releases/download/v1.2.0/Lychee-Client-Portable.exe",
+                    "portableSha256":  "4947129aba4ed868c4dd92bd6e0a7a42d495d824d1c92ccf018d99e7a4fa2ab3",
+                    "hotAssets":  {
+                                      "bridgeJar":  {
+                                                        "url":  "https://client.lycheemc.fun/ota/lychee-skins-bridge.jar",
+                                                        "sha256":  "dbbe1372a0a41ac77d8d077700dc9979aae2da3f97feed86f273c0d13c4ac830",
+                                                        "size":  43966
+                                                    },
+                                      "brandBundle":  {
+                                                          "url":  "https://github.com/Viraj0071/lychee-client/releases/download/v1.2.0/brand-overrides.zip",
+                                                          "sha256":  "4ebda667fab303ae23bdbc04ff84addb2b13e26257759652fd3442f10a2ef67e",
+                                                          "size":  18959994
+                                                      }
+                                  }
+                },
+    "mobile":  {
+                   "versionCode":  2,
+                   "versionName":  "v1.0.0-ota",
+                   "notes":  "Built-in in-app OTA update checker and pinned LycheeMC server.",
+                   "apkUrl":  "https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile.apk",
+                   "noRuntimeApkUrl":  "https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile-NoRuntime.apk"
+               }
+}
