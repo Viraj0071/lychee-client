@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "desktop": {
     "appVersion": "1.3.2",
-    "contentVersion": "2026.12.12.3",
-    "notes": "Added Chick Hat & 8 Animated Flame Hand Auras (Cobalt, Verdant, Rose, Ivory, Eclipse, Aurum, Teal, Sunset); 92 cosmetics total.",
+    "contentVersion": "2026.12.12.4",
+    "notes": "Upgraded 8 Flame Hand Auras with snug hand-fitted sizing and 12-FPS flickering fire + spiraling ember animations; 92 total cosmetics.",
     "setupUrl": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.2/Lychee-Client-Setup.exe",
     "setupSha256": "ae5942535087378f2da077d81e2841804733492fce046712c0a1ba0175acf2b5",
     "portableUrl": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.2/Lychee-Client-Portable.exe",
@@ -16,8 +16,8 @@
       },
       "brandBundle": {
         "url": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.2/brand-overrides.zip",
-        "sha256": "78053c026e67538e1c46385b7a59b43c6e203b13b13806e3f2a25b9449bb39d5",
-        "size": 20054357
+        "sha256": "a803000a4611618bb679a74ba166e7195f3b70e0494cddf28f070e94d9e96434",
+        "size": 19000322
       }
     }
   },
