@@ -81,12 +81,16 @@ function copyText(text, label, triggerBtn) {
     showToast(`Copied ${label}`);
     if (triggerBtn) {
       const span = triggerBtn.querySelector('span');
+      const useEl = triggerBtn.querySelector('use');
       if (span) {
         const prev = span.textContent;
+        const prevIcon = useEl ? useEl.getAttribute('href') : null;
         span.textContent = 'Copied';
+        if (useEl) useEl.setAttribute('href', '#ico-check');
         clearTimeout(triggerBtn._copyTimer);
         triggerBtn._copyTimer = setTimeout(() => {
           span.textContent = prev;
+          if (useEl && prevIcon) useEl.setAttribute('href', prevIcon);
         }, 1600);
       }
     }
@@ -150,9 +154,26 @@ function bindArrowKeyNavigation(items, onSelect) {
   });
 }
 
+function syncTabGlider(groupEl, activeTab) {
+  if (!groupEl || !activeTab) return;
+  const glider = groupEl.querySelector('.tab-glider');
+  if (!glider) return;
+  const isWrapped = groupEl.scrollHeight > activeTab.offsetHeight + 16;
+  if (isWrapped) {
+    groupEl.classList.remove('has-glider');
+    return;
+  }
+  groupEl.classList.add('has-glider');
+  glider.style.width = `${activeTab.offsetWidth}px`;
+  glider.style.height = `${activeTab.offsetHeight}px`;
+  glider.style.top = `${activeTab.offsetTop}px`;
+  glider.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+}
+
 function initTabPanels(tabSelector, panelPrefix, attrName) {
   const tabs = Array.from(document.querySelectorAll(tabSelector));
   if (!tabs.length) return () => {};
+  const groupEl = tabs[0].closest('[data-glider-group]');
 
   const activate = (tab) => {
     const key = tab.getAttribute(attrName);
@@ -170,12 +191,21 @@ function initTabPanels(tabSelector, panelPrefix, attrName) {
       panel.hidden = !show;
       panel.classList.toggle('active', show);
     });
+
+    syncTabGlider(groupEl, tab);
   };
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => activate(tab));
   });
   bindArrowKeyNavigation(tabs, activate);
+
+  const activeInitial = tabs.find((t) => t.classList.contains('active')) || tabs[0];
+  requestAnimationFrame(() => syncTabGlider(groupEl, activeInitial));
+  window.addEventListener('resize', () => {
+    const current = tabs.find((t) => t.classList.contains('active')) || tabs[0];
+    syncTabGlider(groupEl, current);
+  });
 
   return (targetKey) => {
     const found = tabs.find((t) => t.getAttribute(attrName) === targetKey);
