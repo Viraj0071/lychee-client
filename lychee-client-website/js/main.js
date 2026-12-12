@@ -35,12 +35,12 @@ function resolveDownloads() {
       setup: {
         url: 'downloads/Lychee%20Client%20Setup.exe',
         filename: 'Lychee Client Setup.exe',
-        label: 'Windows Installer (114.3 MB)'
+        label: 'Windows Installer (115.1 MB)'
       },
       portable: {
         url: 'downloads/Lychee%20Client.exe',
         filename: 'Lychee Client.exe',
-        label: 'Portable Build (106.4 MB)'
+        label: 'Portable Build (107.1 MB)'
       },
       ...mobileDownloads
     };
@@ -51,12 +51,12 @@ function resolveDownloads() {
     setup: {
       url: `${releaseBase}/Lychee-Client-Setup.exe`,
       filename: 'Lychee-Client-Setup.exe',
-      label: 'Windows Installer (114.3 MB)'
+      label: 'Windows Installer (115.1 MB)'
     },
     portable: {
       url: `${releaseBase}/Lychee-Client-Portable.exe`,
       filename: 'Lychee-Client-Portable.exe',
-      label: 'Portable Build (106.4 MB)'
+      label: 'Portable Build (107.1 MB)'
     },
     ...mobileDownloads
   };
