@@ -1,31 +1,31 @@
 {
-    "schemaVersion":  1,
-    "desktop":  {
-                    "appVersion":  "1.3.0",
-                    "contentVersion":  "2026.12.11.4",
-                    "notes":  "Dual-arm hand aura tracking fix (both hands move independently), security hardening, crash recovery, JVM FPS tuning, default Sodium/Lithium/FerriteCore/ImmediatelyFast/EntityCulling mods, animated cosmetics, and OTA updates.",
-                    "setupUrl":  "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.0/Lychee-Client-Setup.exe",
-                    "setupSha256":  "50c6a0db71cbcbc0020003c8f042deecd6b95005b859c705af505b9778d6519f",
-                    "portableUrl":  "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.0/Lychee-Client-Portable.exe",
-                    "portableSha256":  "f854cba256fdb6754b37a9f153e9ad470a1408b646f4caee75a40d5a35546239",
-                    "hotAssets":  {
-                                      "bridgeJar":  {
-                                                        "url":  "https://client.lycheemc.fun/ota/lychee-skins-bridge.jar",
-                                                        "sha256":  "a717138e0a59fcd2b7b5ed3f70b2921d56ae6aa286498a4bda996b505f5b4d7b",
-                                                        "size":  48018
-                                                    },
-                                      "brandBundle":  {
-                                                          "url":  "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.0/brand-overrides.zip",
-                                                          "sha256":  "4ebda667fab303ae23bdbc04ff84addb2b13e26257759652fd3442f10a2ef67e",
-                                                          "size":  18959994
-                                                      }
-                                  }
-                },
-    "mobile":  {
-                   "versionCode":  2,
-                   "versionName":  "v1.0.0-ota",
-                   "notes":  "Built-in in-app OTA update checker and pinned LycheeMC server.",
-                   "apkUrl":  "https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile.apk",
-                   "noRuntimeApkUrl":  "https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile-NoRuntime.apk"
-               }
+  "schemaVersion": 1,
+  "desktop": {
+    "appVersion": "1.3.0",
+    "contentVersion": "2026.12.11.5",
+    "notes": "Added 10 animated dual-hand auras (Solar Flare, Toxic Ooze, Crimson Thorns, Tidal Surge, Soulfire Specter, Arcane Sigil, Umbral Tendrils, Cyclone Whirl, Amethyst Geode, Glitch Matrix), dual-arm tracking fix, security hardening, crash recovery, JVM FPS tuning, default performance mods, and OTA updates.",
+    "setupUrl": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.0/Lychee-Client-Setup.exe",
+    "setupSha256": "50c6a0db71cbcbc0020003c8f042deecd6b95005b859c705af505b9778d6519f",
+    "portableUrl": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.0/Lychee-Client-Portable.exe",
+    "portableSha256": "f854cba256fdb6754b37a9f153e9ad470a1408b646f4caee75a40d5a35546239",
+    "hotAssets": {
+      "bridgeJar": {
+        "url": "https://client.lycheemc.fun/ota/lychee-skins-bridge.jar",
+        "sha256": "94b3819b7744eb300de51a2da8bfd190c44dbc398ae8e99d3ef36ba9716a9c2b",
+        "size": 48231
+      },
+      "brandBundle": {
+        "url": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.0/brand-overrides.zip",
+        "sha256": "0624f6555e2cab5a69222fd49105f613afab27cd16dd4ce198216b4fe4f73e8a",
+        "size": 19445214
+      }
+    }
+  },
+  "mobile": {
+    "versionCode": 2,
+    "versionName": "v1.0.0-ota",
+    "notes": "Built-in in-app OTA update checker and pinned LycheeMC server.",
+    "apkUrl": "https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile.apk",
+    "noRuntimeApkUrl": "https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile-NoRuntime.apk"
+  }
 }
