@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "desktop": {
     "appVersion": "1.3.2",
-    "contentVersion": "2026.12.12.6",
-    "notes": "Updated 8 Flame Hand Auras to ultra-vibrant colors matching the Inferno and Void Flame hand fire rig; 92 total cosmetics.",
+    "contentVersion": "2026.12.12.7",
+    "notes": "Removed Monarch Butterfly Wings; added Joker Mask and Hacker Mask to the Face section; 93 total cosmetics.",
     "setupUrl": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.2/Lychee-Client-Setup.exe",
     "setupSha256": "ae5942535087378f2da077d81e2841804733492fce046712c0a1ba0175acf2b5",
     "portableUrl": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.2/Lychee-Client-Portable.exe",
@@ -11,13 +11,13 @@
     "hotAssets": {
       "bridgeJar": {
         "url": "https://client.lycheemc.fun/ota/lychee-skins-bridge.jar",
-        "sha256": "a7e16020bba8076f91894411c20616a3cfb9a217e36426a7527113977e9955fb",
-        "size": 48836
+        "sha256": "1297414907d9d102c51a77bc40abb15602ff0d1633ece2d6a36b19b8ef86ab3e",
+        "size": 48854
       },
       "brandBundle": {
         "url": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.2/brand-overrides.zip",
-        "sha256": "4fe50f04b6046d55f10ff5140a658e4a52ea7dba5c0b6af9f78135fb9b470317",
-        "size": 18475384
+        "sha256": "2f70decd62442436d7f4aed3ec5061c4849a0382ce0cbd53d06dcf6f5e6b6d26",
+        "size": 18496889
       }
     }
   },
