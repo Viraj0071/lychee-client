@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "desktop": {
     "appVersion": "1.3.0",
-    "contentVersion": "2026.12.11.5",
-    "notes": "Added 10 animated dual-hand auras (Solar Flare, Toxic Ooze, Crimson Thorns, Tidal Surge, Soulfire Specter, Arcane Sigil, Umbral Tendrils, Cyclone Whirl, Amethyst Geode, Glitch Matrix), dual-arm tracking fix, security hardening, crash recovery, JVM FPS tuning, default performance mods, and OTA updates.",
+    "contentVersion": "2026.12.11.6",
+    "notes": "Kept Amethyst Geode (crystal shards) dual-hand aura alongside all 82 prior cosmetics; removed the 9 extra hand auras; includes dual-arm tracking fix, security hardening, crash recovery, JVM FPS tuning, default performance mods, and OTA updates.",
     "setupUrl": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.0/Lychee-Client-Setup.exe",
     "setupSha256": "50c6a0db71cbcbc0020003c8f042deecd6b95005b859c705af505b9778d6519f",
     "portableUrl": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.0/Lychee-Client-Portable.exe",
@@ -11,13 +11,13 @@
     "hotAssets": {
       "bridgeJar": {
         "url": "https://client.lycheemc.fun/ota/lychee-skins-bridge.jar",
-        "sha256": "94b3819b7744eb300de51a2da8bfd190c44dbc398ae8e99d3ef36ba9716a9c2b",
-        "size": 48231
+        "sha256": "61c224df5a61d367906146d1303131dae08d561dad6d3e75bbd57486f2a36397",
+        "size": 48050
       },
       "brandBundle": {
         "url": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.0/brand-overrides.zip",
-        "sha256": "0624f6555e2cab5a69222fd49105f613afab27cd16dd4ce198216b4fe4f73e8a",
-        "size": 19445214
+        "sha256": "589c40fa2d8202de7e10541b1080f12a37f8734c5b8baa115b8e4ed3272f9b49",
+        "size": 18997868
       }
     }
   },
