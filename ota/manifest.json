@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "desktop": {
     "appVersion": "1.3.2",
-    "contentVersion": "2026.12.12.1",
-    "notes": "Connected Cosmetics Store & in-game payment unlocks to live https://cosmetics.lycheemc.fun over Cloudflare Tunnel for all remote players.",
+    "contentVersion": "2026.12.12.2",
+    "notes": "Isolated cosmetic unlocks, playtime rewards, and equipped loadouts strictly per Minecraft account IGN; synced Cosmetics Store to https://cosmetics.lycheemc.fun.",
     "setupUrl": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.2/Lychee-Client-Setup.exe",
     "setupSha256": "ae5942535087378f2da077d81e2841804733492fce046712c0a1ba0175acf2b5",
     "portableUrl": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.2/Lychee-Client-Portable.exe",
@@ -11,8 +11,8 @@
     "hotAssets": {
       "bridgeJar": {
         "url": "https://client.lycheemc.fun/ota/lychee-skins-bridge.jar",
-        "sha256": "f54159aa262004fec9072908b6f410070bcafc9eea19c54d2e9eeb0fd25f3a0c",
-        "size": 48042
+        "sha256": "be0ad3469b95c9740ada7fb540ae55dd16f134cb3d69de2fbb572d6d8009af74",
+        "size": 48682
       },
       "brandBundle": {
         "url": "https://github.com/Viraj0071/lychee-client/releases/download/v1.3.2/brand-overrides.zip",

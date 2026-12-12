@@ -10,7 +10,7 @@ Launch Minecraft `1.8.9` through `26.4` with automatic Mojang Java runtime provi
 
 [![Website](https://img.shields.io/badge/Website-client.lycheemc.fun-E11D48?style=flat-square)](https://client.lycheemc.fun)
 [![Release](https://img.shields.io/badge/Release-v1.3.2-171A23?style=flat-square)](https://github.com/Viraj0071/lychee-client/releases/latest)
-[![OTA Content](https://img.shields.io/badge/OTA%20Content-2026.12.12.1-171A23?style=flat-square)](ota/manifest.json)
+[![OTA Content](https://img.shields.io/badge/OTA%20Content-2026.12.12.2-171A23?style=flat-square)](ota/manifest.json)
 [![Platforms](https://img.shields.io/badge/Platforms-Windows%20x64%20%7C%20Android-171A23?style=flat-square)](#-downloads-v132)
 [![LycheeMC](https://img.shields.io/badge/Server-play.lycheemc.fun-10B981?style=flat-square)](https://client.lycheemc.fun/#lycheemc)
 
@@ -25,7 +25,7 @@ Launch Minecraft `1.8.9` through `26.4` with automatic Mojang Java runtime provi
 - **Automatic Java Provisioning**: Matches and downloads the required Mojang runtime (`Java 25` for `26.x`, `Java 21` for `1.21.x`, `Java 8` for `1.8.9`) into `%APPDATA%\.lycheeclient\runtime`.
 - **Isolated Profile Directories**: Keeps `mods`, `config`, `saves`, and `shaderpacks` separate under `%APPDATA%\.lycheeclient\profiles\*` so modpacks never conflict.
 - **Pre-Configured Optimization Stack**: Ships Fabric profiles with **Sodium**, **Lithium**, **FerriteCore**, **ImmediatelyFast**, **EntityCulling**, tuned G1GC flags, crash recovery, and 1-click Modrinth installs.
-- **Skins, Capes &amp; Cosmetics Bridge**: Powered by [`ota/lychee-skins-bridge.jar`](ota/lychee-skins-bridge.jar) (`48,042 bytes`), supporting PNG uploads, username lookup, Classic/Slim arm toggles, Lychee capes, and 82+ cosmetics including the Amethyst Geode dual-hand aura across Microsoft and Offline accounts.
+- **Skins, Capes &amp; Cosmetics Bridge**: Powered by [`ota/lychee-skins-bridge.jar`](ota/lychee-skins-bridge.jar) (`48,682 bytes`), supporting PNG uploads, username lookup, Classic/Slim arm toggles, Lychee capes, and 82+ cosmetics including the Amethyst Geode dual-hand aura across Microsoft and Offline accounts.
 - **Official Network Integration**: Pins `play.lycheemc.fun` (**LycheeMC**) at the top of the Multiplayer list on both desktop and Android builds.
 
 ---
