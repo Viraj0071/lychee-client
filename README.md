@@ -9,9 +9,9 @@
 Launch Minecraft `1.8.9` through `26.4` with automatic Mojang Java runtime provisioning, isolated profiles, built-in performance mods, Skins &amp; Capes sync, and direct LycheeMC integration.
 
 [![Website](https://img.shields.io/badge/Website-client.lycheemc.fun-E11D48?style=flat-square)](https://client.lycheemc.fun)
-[![Release](https://img.shields.io/badge/Release-v1.3.0-171A23?style=flat-square)](https://github.com/Viraj0071/lychee-client/releases/latest)
+[![Release](https://img.shields.io/badge/Release-v1.3.1-171A23?style=flat-square)](https://github.com/Viraj0071/lychee-client/releases/latest)
 [![OTA Content](https://img.shields.io/badge/OTA%20Content-2026.12.11.6-171A23?style=flat-square)](ota/manifest.json)
-[![Platforms](https://img.shields.io/badge/Platforms-Windows%20x64%20%7C%20Android-171A23?style=flat-square)](#-downloads-v130)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20x64%20%7C%20Android-171A23?style=flat-square)](#-downloads-v131)
 [![LycheeMC](https://img.shields.io/badge/Server-play.lycheemc.fun-10B981?style=flat-square)](https://client.lycheemc.fun/#lycheemc)
 
 [**Download Website**](https://client.lycheemc.fun) &middot; [**Latest Releases**](https://github.com/Viraj0071/lychee-client/releases/latest) &middot; [**Android Client**](https://github.com/Viraj0071/lychee-client-mobile) &middot; [**OTA Manifest**](ota/manifest.json)
@@ -30,12 +30,12 @@ Launch Minecraft `1.8.9` through `26.4` with automatic Mojang Java runtime provi
 
 ---
 
-## Downloads (`v1.3.0`)
+## Downloads (`v1.3.1`)
 
 | Build | Platform | Size | Download | SHA-256 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Lychee Client Setup.exe** | Windows 10/11 (x64) | `114.3 MB` | [Download Installer](https://github.com/Viraj0071/lychee-client/releases/latest/download/Lychee-Client-Setup.exe) | `50C6A0DB71CBCBC0020003C8F042DEECD6B95005B859C705AF505B9778D6519F` |
-| **Lychee Client.exe** | Windows 10/11 (x64) | `106.4 MB` | [Download Portable](https://github.com/Viraj0071/lychee-client/releases/latest/download/Lychee-Client-Portable.exe) | `F854CBA256FDB6754B37A9F153E9AD470A1408B646F4CAEE75A40D5A35546239` |
+| **Lychee Client Setup.exe** | Windows 10/11 (x64) | `115.1 MB` | [Download Installer](https://github.com/Viraj0071/lychee-client/releases/latest/download/Lychee-Client-Setup.exe) | `0AC4760317A3B6C3F8D61829FB685BF39599DE30739DF8E5C090CD20FE63DE4A` |
+| **Lychee Client.exe** | Windows 10/11 (x64) | `107.1 MB` | [Download Portable](https://github.com/Viraj0071/lychee-client/releases/latest/download/Lychee-Client-Portable.exe) | `8D3BA11E5AD2F99E24D241C69330D2C9DB66F2471B182FEFD84978AA3216FC92` |
 | **Lychee-Client-Mobile.apk** | Android 5.0+ (Full) | Release | [Download APK](https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile.apk) | Published via [lychee-client-mobile](https://github.com/Viraj0071/lychee-client-mobile/releases/latest) |
 | **Lychee-Client-Mobile-NoRuntime.apk** | Android 5.0+ (Lite) | Release | [Download Lite APK](https://github.com/Viraj0071/lychee-client-mobile/releases/latest/download/Lychee-Client-Mobile-NoRuntime.apk) | Published via [lychee-client-mobile](https://github.com/Viraj0071/lychee-client-mobile/releases/latest) |
 
